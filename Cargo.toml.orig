@@ -1,0 +1,35 @@
+[package]
+name = "motion-replay-cert"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Replay-agreement contracts for animation: declared quantised motion programs with canonical bytes + digest, per-window increment fingerprints, outward-rounding float-to-Q adapter, admissible clock-offset-set reports. no_std+alloc."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/motion-replay-cert"
+homepage = "https://crates.io/crates/motion-replay-cert"
+documentation = "https://docs.rs/motion-replay-cert"
+readme = "README.md"
+keywords = ["animation", "replay", "certificate", "fixed-point", "no-std"]
+categories = ["no-std", "game-development", "algorithms", "cryptography"]
+
+[lib]
+name = "motion_replay_cert"
+path = "src/lib.rs"
+
+[features]
+default = []
+# implements std::error::Error for the error type
+std = ["honest-core/std", "tick-tape/std", "actor-clocks/std"]
+
+[dependencies]
+honest-core = "0.1.1"
+tick-tape = "0.1.1"
+actor-clocks = "0.1.1"
+
+[dev-dependencies]
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+overflow-checks = true
