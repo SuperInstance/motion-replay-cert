@@ -1,7 +1,11 @@
 # RESULTS-L3 — `motion-replay-cert`
 
-Lane L3. Crate at `breakthroughs/rnd/motion-replay-cert/`, `publish = false`,
-no git remote touched, nothing published.
+Lane L3. Crate at `breakthroughs/rnd/motion-replay-cert/`. The lane working
+tree had `publish = false` and no git remote touched. The crate was
+subsequently root-gated and published as **0.1.0** on crates.io. This
+packaging patch is **0.1.1**: it ships `LICENSE-MIT` and `LICENSE-APACHE`
+and leaves the manifest license field `MIT OR Apache-2.0` unchanged. No
+behavior changed.
 
 Labels: `[proved]` read in a cited file · `[measured]` observed by a command
 this session · `[design]` our choice · `[inferred]` reasoned, not executed.
@@ -189,10 +193,13 @@ crate-wide; `#![deny(clippy::float_arithmetic)]` crate-wide, with no
 
 ## 7. Not done
 
-- Not published, `publish = false`, no git remote touched.
-- No `repository` / `homepage` / `documentation` fields in `Cargo.toml`: the
-  repo does not exist yet, and asserting a URL that does not resolve would be
-  a falsehood in the manifest. Add them at publish time.
+- Lane working tree: `publish = false`, no git remote touched. Subsequently
+  root-gated and published as 0.1.0 on crates.io. Packaging patch 0.1.1
+  ships the license texts; this lane does not publish 0.1.1.
+- Published `Cargo.toml` carries `repository`, `homepage`, and
+  `documentation`. The lane working tree omitted them because the repo did
+  not exist yet.
 - No CI workflow file; the house gate script was run directly.
-- No `LICENSE` file vendored; the manifest declares `MIT OR Apache-2.0` and the
-  repository root carries one.
+- Packaging patch 0.1.1 vendors `LICENSE-MIT` and `LICENSE-APACHE`. The
+  published 0.1.0 tarball declared `MIT OR Apache-2.0` and shipped no
+  license text.
